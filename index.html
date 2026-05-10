@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LOSTED TERMINAL</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: monospace; padding: 20px; }
+        #terminal { border: 1px solid #0f0; height: 80vh; padding: 15px; overflow-y: auto; box-shadow: 0 0 15px #0f0; }
+        .glitch { font-size: 20px; text-align: center; font-weight: bold; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="glitch">⬎̸ 𝐋𝚶𝛅𝚻𝚬𝐃 𝐄𝐕𝐄𝐑𝐘𝐓𝐇𝐈𝐍𝐆 ❜</div>
+    <div id="terminal">
+        <div id="out"></div>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const data = params.get('data') || "NO_DATA";
+        const id = params.get('id') || "UNKNOWN";
+        
+        const lines = [
+            "> Initializing OSINT System...",
+            "> Connection Secured...",
+            `> Target ID: ${id}`,
+            `> Extracted Mobile: ${data}`,
+            "> Status: SUCCESS."
+        ];
+        let i = 0;
+        function type() {
+            if (i < lines.length) {
+                document.getElementById('out').innerHTML += lines[i] + "<br>";
+                i++; setTimeout(type, 800);
+            }
+        }
+        window.onload = type;
+    </script>
+</body>
+</html>
